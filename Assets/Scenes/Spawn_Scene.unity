@@ -1215,7 +1215,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ClueManager
   combinations:
   - {fileID: 11400000, guid: 13aa493f73dc52c4eb0b8a41532ca709, type: 2}
-  - {fileID: 11400000, guid: 847416f7105b0f94bbe438ed4dfbbcd6, type: 2}
   - {fileID: 11400000, guid: 2d824dde3f88ad944b6b5f8014799a60, type: 2}
   - {fileID: 11400000, guid: c48ebed5234caf845a5d350704f98895, type: 2}
   collected: []

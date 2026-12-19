@@ -10,10 +10,12 @@ using UnityEngine.UI;
 
 // 마지막 엔딩 연출 (씬에 따로 놓을 필요 없음, 실행 중에 화면을 스스로 만듦)
 // 단서 12개를 모두 모은 뒤 T키 → InventoryUI가 EndingChoiceUI.Begin() 호출
-//  1. 최종 그림(임시)이 나타남 → 잠시 후(또는 아무 키/클릭)
-//  2. 검은 화면이 서서히 덮임 → 파란 NOA 화면 + 받아들인다 / 거절한다 버튼
-//  3. 버튼을 누르면 그 엔딩 그림이 나오고 그 위에 엔딩 대사(대화창)가 나옴
-//  4. 대사가 끝나면 THE END → 아무 키나 누르면 처음 화면(Title_Scene)으로
+//  1. 단서 12개가 이어진 삽화가 나타남 → 잠시 후(또는 아무 키/클릭)
+//  2. 검은 화면이 서서히 덮임 → 검은 배경 + 인물 스탠딩 + 대화창으로 최종 추론 대사
+//  3. 대사가 끝나면 파란 NOA 화면 + 받아들인다 / 거절한다 버튼이 잠깐 나옴
+//  4. 고르면 다시 검은 배경에서 엔딩 대사 → 정해 둔 줄부터 엔딩 삽화가 배경으로 깔림
+//     (받아들인다: "(그 이후 우리는 분리 작업 후..." / 거절한다: "(1년 뒤)")
+//  5. 대사가 끝나면 THE END → 아무 키나 누르면 처음 화면(Title_Scene)으로
 // 이 Canvas는 Sort Order 5라서 대화창(10)이 항상 그림 위에 나옴
 public class EndingChoiceUI : MonoBehaviour
 {
@@ -23,16 +25,21 @@ public class EndingChoiceUI : MonoBehaviour
     public static bool IsOpen { get; private set; }   // 엔딩 중이면 true (이동, 조사, ESC 막을 때 사용)
 
     [Header("그림 (Resources 폴더 기준 경로, 확장자 없이)")]
-    [SerializeField] private string finalImagePath = "Endings/final_temp";     // 단서 12개를 모았을 때 나오는 그림 (임시)
+    [SerializeField] private string finalImagePath = "Endings/final_clues";    // 단서 12개를 모았을 때 나오는 삽화
     [SerializeField] private string frameImagePath = "Title/title_bg";         // 선택 화면의 파란 NOA 화면
     [SerializeField] private string acceptButtonPath = "Endings/btn_accept";
     [SerializeField] private string rejectButtonPath = "Endings/btn_reject";
     [SerializeField] private string acceptImagePath = "Endings/ending_accept"; // 받아들인다 → 엔딩 1 (어두운 그림)
     [SerializeField] private string rejectImagePath = "Endings/ending_reject"; // 거절한다 → 엔딩 2 (밝은 그림)
 
-    [Header("엔딩 대사")]
+    [Header("대사")]
+    [SerializeField] private string finalDialoguePath = "Endings/Dialogue_최종추론";   // 선택지 전에 나오는 대사
     [SerializeField] private string acceptDialoguePath = "Endings/Dialogue_엔딩1";
     [SerializeField] private string rejectDialoguePath = "Endings/Dialogue_엔딩2";
+
+    [Header("이 글자가 들어간 줄부터 엔딩 삽화를 배경으로")]
+    [SerializeField] private string acceptBackgroundFrom = "그 이후 우리는 분리 작업";
+    [SerializeField] private string rejectBackgroundFrom = "1년 뒤";
 
     [Header("시간")]
     [SerializeField] private float fadeDuration = 1.2f;
@@ -95,41 +102,67 @@ public class EndingChoiceUI : MonoBehaviour
         for (float t = 0f; t < finalImageHold && !AnyKeyPressed(); t += Time.unscaledDeltaTime)
             yield return null;
 
-        // 2. 검은 화면 → 파란 NOA 화면 + 버튼
+        // 2. 검은 화면 → 검은 배경에서 최종 추론 대사 (인물 스탠딩 + 대화창)
         yield return Fade(blackLayer, 0f, 1f, fadeDuration);
         finalLayer.alpha = 0f;
+        yield return new WaitForSecondsRealtime(0.3f);
+        PlayDialogue(finalDialoguePath, () => StartCoroutine(ShowChoice()));
+    }
+
+    // 3. 선택지
+    private IEnumerator ShowChoice()
+    {
+        yield return new WaitForSecondsRealtime(0.3f);
         yield return Fade(choiceLayer, 0f, 1f, fadeDuration * 0.6f);
         SetInteractive(choiceLayer, true);
     }
 
-    private void Choose(string imagePath, string dialoguePath)
+    private void Choose(string imagePath, string dialoguePath, string backgroundFrom)
     {
         SetInteractive(choiceLayer, false);
-        StartCoroutine(PlayEnding(imagePath, dialoguePath));
+        StartCoroutine(PlayEnding(imagePath, dialoguePath, backgroundFrom));
     }
 
-    private IEnumerator PlayEnding(string imagePath, string dialoguePath)
+    // 4. 엔딩 대사 (정해 둔 줄이 나오면 엔딩 삽화가 배경으로 깔림)
+    private IEnumerator PlayEnding(string imagePath, string dialoguePath, string backgroundFrom)
     {
         yield return Fade(choiceLayer, 1f, 0f, fadeDuration * 0.5f);
-
-        // 3. 엔딩 그림이 서서히 나타나고 그 위에 대사
         endingImage.sprite = LoadSprite(imagePath);
-        yield return Fade(endingLayer, 0f, 1f, fadeDuration);
 
-        var ending = Resources.Load<DialogueData>(dialoguePath);
-        if (ending == null) Debug.LogWarning($"[EndingChoiceUI] Resources/{dialoguePath} 대사를 찾지 못했습니다.");
+        var dm = DialogueManager.Instance;
+        bool shown = false;
+        System.Action<DialogueLine> onLine = line =>
+        {
+            if (shown || line == null || string.IsNullOrEmpty(line.text)) return;
+            if (!line.text.Contains(backgroundFrom)) return;
+            shown = true;
+            StartCoroutine(Fade(endingLayer, 0f, 1f, fadeDuration));
+        };
+        if (dm != null) dm.OnLineShown += onLine;
 
-        if (ending != null && ending.lines.Count > 0 && DialogueManager.Instance != null)
-            DialogueManager.Instance.StartDialogue(ending.lines, () => StartCoroutine(EndRoutine()));
-        else
+        PlayDialogue(dialoguePath, () =>
+        {
+            if (dm != null) dm.OnLineShown -= onLine;
             StartCoroutine(EndRoutine());
+        });
+    }
+
+    private void PlayDialogue(string path, System.Action finished)
+    {
+        var data = Resources.Load<DialogueData>(path);
+        if (data == null) Debug.LogWarning($"[EndingChoiceUI] Resources/{path} 대사를 찾지 못했습니다.");
+
+        if (data != null && data.lines.Count > 0 && DialogueManager.Instance != null)
+            DialogueManager.Instance.StartDialogue(data.lines, finished);
+        else
+            finished?.Invoke();
     }
 
     private IEnumerator EndRoutine()
     {
-        // 4. 그림이 사라지고 THE END
+        // 5. 그림이 사라지고 THE END
         yield return new WaitForSecondsRealtime(0.5f);
-        yield return Fade(endingLayer, 1f, 0f, fadeDuration);
+        if (endingLayer.alpha > 0f) yield return Fade(endingLayer, endingLayer.alpha, 0f, fadeDuration);
         pressKeyText.alpha = 0f;
         yield return Fade(endLayer, 0f, 1f, fadeDuration);
 
@@ -198,8 +231,8 @@ public class EndingChoiceUI : MonoBehaviour
         // 버튼은 파란 화면 왼쪽 패널, NOA 로고 아래
         acceptButton = CreateButton("AcceptButton", frame.transform, LoadSprite(acceptButtonPath), 0.50f);
         rejectButton = CreateButton("RejectButton", frame.transform, LoadSprite(rejectButtonPath), 0.37f);
-        acceptButton.onClick.AddListener(() => Choose(acceptImagePath, acceptDialoguePath));
-        rejectButton.onClick.AddListener(() => Choose(rejectImagePath, rejectDialoguePath));
+        acceptButton.onClick.AddListener(() => Choose(acceptImagePath, acceptDialoguePath, acceptBackgroundFrom));
+        rejectButton.onClick.AddListener(() => Choose(rejectImagePath, rejectDialoguePath, rejectBackgroundFrom));
 
         endingLayer = CreateLayer("EndingImage", root);
         endingImage = CreateImage("Image", endingLayer.transform, null);

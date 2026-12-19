@@ -1728,7 +1728,7 @@ GameObject:
   - component: {fileID: 1578295384}
   - component: {fileID: 1578295383}
   m_Layer: 0
-  m_Name: TalkObject
+  m_Name: SmallComputer_Clue8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1758,10 +1758,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 1578295381}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7110c7b31d7ea864ca6377be7b6f6193, type: 3}
+  m_Script: {fileID: 11500000, guid: d751ea7115a64623b5aca640afbd7f67, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TalkObject
-  lines: []
+  m_EditorClassIdentifier: Assembly-CSharp::ConditionalClueObject
+  requiredClues:
+  - {fileID: 11400000, guid: 66280a446c5ee094e916d1a1946a95e0, type: 2}
+  - {fileID: 11400000, guid: 8688eeafa6c4288479ec31dff1300c73, type: 2}
+  rewardClue: {fileID: 11400000, guid: b6ece90e3a4f15d4194d12bab08d6d1d, type: 2}
+  lockedDialogue: {fileID: 11400000, guid: 3c363e57a9a546189b7fa889c87b1100, type: 2}
+  unlockedDialogue: {fileID: 11400000, guid: be36ba3d21f44f4785e94c4f6c6ae2c1, type: 2}
+  alreadyDialogue: {fileID: 0}
 --- !u!61 &1578295384
 BoxCollider2D:
   m_ObjectHideFlags: 0

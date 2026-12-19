@@ -14,6 +14,7 @@ public class InventoryUI : MonoBehaviour
 
     // 인벤토리나 단서판 중 하나라도 열려 있으면 true (이동, 조사 막을 때 사용)
     public bool IsOpen => inventory.activeSelf || clueBoard.activeSelf;
+    public bool IsClueBoardOpen => clueBoard != null && clueBoard.activeSelf;   // 추리 음악용
 
     private void Awake()
     {

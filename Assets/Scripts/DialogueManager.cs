@@ -15,6 +15,7 @@ public class DialogueManager : MonoBehaviour
 {
     public static DialogueManager Instance { get; private set; }
     public bool IsOpen { get; private set; }
+    public event System.Action<DialogueLine> OnLineShown;   // 대사 한 줄이 나올 때마다 (엔딩 배경 바꿀 때 사용)
 
     [SerializeField] private GameObject panel;
     [SerializeField] private TMP_Text nameText;
@@ -83,6 +84,7 @@ public class DialogueManager : MonoBehaviour
         if (lines.Count == 0) { Close(); return; }
         var line = lines.Dequeue();
         nameText.text = line.speaker;
+        OnLineShown?.Invoke(line);
 
         if (portrait != null)
         {
