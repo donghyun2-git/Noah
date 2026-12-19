@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1590ecbc32e3a0a419bf07866c2e003b, type: 3}
+  m_Name: "Dialogue_\uc2dc\uacc4_\uc77c\ubc18"
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  lines:
+  - speaker: "\uc5d0\uc774\ub2e4"
+    character: "\uc5d0\uc774\ub2e4"
+    portrait: {fileID: 21300000, guid: 0c52fa3d77ea90b499c05f53c618eb55, type: 3}
+    text: "\uc2dc\uacc4\ub294 \uc77c\ub2e8 \uc5ec\uae30 \uc788\ub294\ub370..."
+  - speaker: "\uc774\ub9ac\uc2a4"
+    character: "\uc774\ub9ac\uc2a4"
+    portrait: {fileID: 21300000, guid: 236a38f008bb9454ba995c74d8b58fbd, type: 3}
+    text: "\uc2a4\uc704\uce58\ub294 \uc544\ubb34\ub85c \ubd10\ub3c4 \uc5c6\ub294 \uac83 \uac19\ub124...."
+  - speaker: "\uc774\uc628"
+    character: "\uc774\uc628"
+    portrait: {fileID: 21300000, guid: 72ddca63e84cf6246b2e78f87fdd239f, type: 3}
+    text: "\uc74c... \uc774\uc815\ub3c4\uba74 \ub0b4\uac00 \ucf24 \uc218 \uc788\uc744 \uac83 \uac19\uc740\ub370?"
+  - speaker: "\uc774\ub9ac\uc2a4"
+    character: "\uc774\ub9ac\uc2a4"
+    portrait: {fileID: 21300000, guid: 236a38f008bb9454ba995c74d8b58fbd, type: 3}
+    text: "\uc624... \uc815\ub9d0?"
+  - speaker: "\uc774\uc628"
+    character: "\uc774\uc628"
+    portrait: {fileID: 21300000, guid: 72ddca63e84cf6246b2e78f87fdd239f, type: 3}
+    text: "\uadf8\ub7fc, \uc774 \ub2a5\ub825\uc774 \uc0dd\uae34 \ud6c4\ub85c \uc804\uc790\uc81c\ud488\uc744 \ucf1c\uac70\ub098, \uacfc\ubd80\ud558\uc2dc\ud0a4\ub294 \uac74 \uac00\ub2a5\ud588\uc73c\ub2c8\uae4c."
+  - speaker: "\uc5d0\uc774\ub2e4"
+    character: "\uc5d0\uc774\ub2e4"
+    portrait: {fileID: 21300000, guid: 0c52fa3d77ea90b499c05f53c618eb55, type: 3}
+    text: "\uadf8\ub798\uc11c \uc7a5\ubc1c\uc7a5\ucc98\ub7fc...."
+  - speaker: "\uc774\uc628"
+    character: "\uc774\uc628"
+    portrait: {fileID: 21300000, guid: 72ddca63e84cf6246b2e78f87fdd239f, type: 3}
+    text: "\uc73c\uc73c.... \uc2dc\ub044\ub7ec!"
+  - speaker: 
+    character: 
+    portrait: {fileID: 0}
+    text: "(Z\ud0a4\ub97c \ub204\ub974\uba74 \uc774\uc628\uc774 \uc804\uae30\ub85c \uc0c1\ud638\uc791\uc6a9\ud560 \uc218 \uc788\ub2e4.)"

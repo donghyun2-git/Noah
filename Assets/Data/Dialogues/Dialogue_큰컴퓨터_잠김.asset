@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1590ecbc32e3a0a419bf07866c2e003b, type: 3}
+  m_Name: "Dialogue_\ud070\ucef4\ud4e8\ud130_\uc7a0\uae40"
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  lines:
+  - speaker: "\uc774\uc628"
+    character: "\uc774\uc628"
+    portrait: {fileID: 21300000, guid: 72ddca63e84cf6246b2e78f87fdd239f, type: 3}
+    text: "\uc77c\ub2e8 \ucf1c\uc9c0\uae34 \ud558\ub294\ub370..."
+  - speaker: "\uc774\ub9ac\uc2a4"
+    character: "\uc774\ub9ac\uc2a4"
+    portrait: {fileID: 21300000, guid: 236a38f008bb9454ba995c74d8b58fbd, type: 3}
+    text: "\uc544\ubb34\ub798\ub3c4 \uc7a0\uaca8\uc788\ub294 \uac83 \uac19\ub124."
+  - speaker: "\uc5d0\uc774\ub2e4"
+    character: "\uc5d0\uc774\ub2e4"
+    portrait: {fileID: 21300000, guid: 0c52fa3d77ea90b499c05f53c618eb55, type: 3}
+    text: "\ub2e4\ub978 \ub2e8\uc11c\ub97c \ucc3e\uc544\ubcf4\uba74 \uc54c \uc218 \uc788\uc744\uc9c0\ub3c4 \ubab0\ub77c."

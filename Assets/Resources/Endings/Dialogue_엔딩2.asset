@@ -1,0 +1,127 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1590ecbc32e3a0a419bf07866c2e003b, type: 3}
+  m_Name: "Dialogue_\uc5d4\ub5292"
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  lines:
+  - speaker: "\uc5d0\uc774\ub2e4"
+    character: "\uc5d0\uc774\ub2e4"
+    portrait: {fileID: 21300000, guid: 0c52fa3d77ea90b499c05f53c618eb55, type: 3}
+    text: "... \uc6b0\ub9ac\ub294 \uac70\uc808\ud558\uaca0\uc2b5\ub2c8\ub2e4."
+  - speaker: "\uce74\uc774\uc820"
+    character: "\uce74\uc774\uc820"
+    portrait: {fileID: 21300000, guid: 7cdce72d61e40634b8f0761b0ed148b4, type: 3}
+    text: "... \uc870\uae08 \uc774\ud574\ud558\uae30 \uc5b4\ub835\uad70. \uc790\ub124\ub4e4, \uc2e4\uc81c\ub85c \ub178\uc544\ub97c \ubcf8\uc9c0\ub294 \uac70\uc758 \uc5bc\ub9c8 \ub418\uc9c0 \uc54a\uc558\ub358\uac00?"
+  - speaker: "\uc774\uc628"
+    character: "\uc774\uc628"
+    portrait: {fileID: 21300000, guid: 72ddca63e84cf6246b2e78f87fdd239f, type: 3}
+    text: "\uadf8\uac74 \ub9de\uc9c0\ub9cc, \ub178\uc544\uac00 \ub098\uc640 \uc735\ud569\ud55c \ub355\ubd84\uc5d0 \ub3c4\uc6c0\uc774 \ub418\uc5c8\ub358 \uac83 \uc790\uccb4\ub294 \uc0ac\uc2e4\uc774\uace0 \uc2e4\uc9c8\uc801\uc73c\ub85c\ub294 \uc624\ub798 \ud568\uaed8 \uc788\uc5b4\uc11c \ub3d9\uc9c8\uac10 \ub610\ud55c \ub4dc\ub294\uac78."
+  - speaker: "\uc774\ub9ac\uc2a4"
+    character: "\uc774\ub9ac\uc2a4"
+    portrait: {fileID: 21300000, guid: 236a38f008bb9454ba995c74d8b58fbd, type: 3}
+    text: "\ub355\ubd84\uc5d0 \uc0c8\ub85c\uc6b4 \uce5c\uad6c\ub4e4\ub3c4 \uc0ac\uadc8 \uc218 \uc788\uc5c8\uace0\uc694."
+  - speaker: "\uc5d0\uc774\ub2e4"
+    character: "\uc5d0\uc774\ub2e4"
+    portrait: {fileID: 21300000, guid: 0c52fa3d77ea90b499c05f53c618eb55, type: 3}
+    text: "... \uc5ec\ub7ec\ubaa8\ub85c \ud63c\uc790 \ub0b4\ubc84\ub824\ub450\uae30\ub294 \uc2eb\uc5b4\uc11c\uc694..."
+  - speaker: "\uce74\uc774\uc820"
+    character: "\uce74\uc774\uc820"
+    portrait: {fileID: 21300000, guid: 7cdce72d61e40634b8f0761b0ed148b4, type: 3}
+    text: "... \uadf8\uac74 \uc9c0\uadf9\ud788 \uac1c\uc778\uc801\uc778 \uc774\uc720\uc774\ub2e4. \uc9c0\uae08 \uc774 \uc138\uc0c1\uc740 \ub178\uc544\uac00 \uc5c6\uc73c\uba74 \uc720\uc9c0\ud558\uae30 \uc5b4\ub835\uc9c0. \uc9c0\uae08\uc740 \uaca8\uc6b0 \ud63c\ub780\uc740 \uba48\ucd98 \uc0c1\ud0dc\uc774\uc9c0\ub9cc \uc5ec\uc804\ud788 \uc774 \uc138\uc0c1\uc740 \uc704\uae30\uc57c."
+  - speaker: "\uc5d0\uc774\ub2e4"
+    character: "\uc5d0\uc774\ub2e4"
+    portrait: {fileID: 21300000, guid: 0c52fa3d77ea90b499c05f53c618eb55, type: 3}
+    text: "\uadf8\ub807\ub2e4\uba74...! \uc81c\uac00 \uc81c\uc548\uc744 \ud558\ub098 \ud560\uac8c\uc694..."
+  - speaker: "\uce74\uc774\uc820"
+    character: "\uce74\uc774\uc820"
+    portrait: {fileID: 21300000, guid: 7cdce72d61e40634b8f0761b0ed148b4, type: 3}
+    text: "...? \uc77c\ub2e8 \ub4e4\uc5b4\ub294 \ubcf4\uc9c0."
+  - speaker: "\uc5d0\uc774\ub2e4"
+    character: "\uc5d0\uc774\ub2e4"
+    portrait: {fileID: 21300000, guid: 0c52fa3d77ea90b499c05f53c618eb55, type: 3}
+    text: "\uc800\ud76c\uac00 \ub178\uc544\uc758 \ub3c4\uc6c0\uc744 \ubc1b\uc544\uc11c, \uc0c8\ub85c\uc6b4 \ucd1d\uad04 \uc778\uacf5\uc9c0\ub2a5\uc758 \uac1c\ubc1c\uc744 \ub3c4\uc6b8\uac8c\uc694. \uc790\uccb4 \uac1c\ubc1c\uc740 \uc5b4\ub824\uc6e0\uc9c0\ub9cc, \ub178\uc544\uc758 \ub3c4\uc6c0\uc744 \ubc1b\uc73c\uba74 \ube44\uad50\uc801 \uc27d\uac8c \ub9cc\ub4e4\uc5b4\uc9c0\uc9c0 \uc54a\uc744\uae4c\uc694...?"
+  - speaker: "\uce74\uc774\uc820"
+    character: "\uce74\uc774\uc820"
+    portrait: {fileID: 21300000, guid: 7cdce72d61e40634b8f0761b0ed148b4, type: 3}
+    text: "... \uac00\ub2a5\uc131 \uc5c6\ub294 \uc77c\uc740 \uc544\ub2c8\ub2e4\ub9cc, \ud655\uc2e4\ud55c \ubc29\ubc95\uc744 \uc81c\uccd0\ub450\uace0 \ub3cc\uc544\uac08 \uc774\uc720\ub294 \ubb34\uc5c7\uc774\uc9c0? \uadf8 \ub3d9\uc548\uc758 \uc190\uc2e4\ub3c4 \ud074\ud14c\uace0 \ub9d0\uc774\uc9c0."
+  - speaker: "\uc774\uc628"
+    character: "\uc774\uc628"
+    portrait: {fileID: 21300000, guid: 72ddca63e84cf6246b2e78f87fdd239f, type: 3}
+    text: "\ub098\ub3c4, \uc544\ub2c8 \uc800\ub3c4 \uc798 \ubaa8\ub974\uc9c0\ub9cc \uc774\uac83\uc740 \uc6b0\ub9ac\uac00, \uc778\uac04\uc774 \uc9c1\uc811 \uc120\ud0dd\ud55c \uc77c\uc774\uc5d0\uc694."
+  - speaker: "\uc774\ub9ac\uc2a4"
+    character: "\uc774\ub9ac\uc2a4"
+    portrait: {fileID: 21300000, guid: 236a38f008bb9454ba995c74d8b58fbd, type: 3}
+    text: "\uadf8\ub9ac\uace0 \ub178\uc544 \ub610\ud55c \ud63c\uc790\uc11c\ub9cc \uc120\ud0dd\ud558\uc9c0 \uc54a\uc744 \uac70\uace0\uc694."
+  - speaker: "\ub178\uc544"
+    character: "\ub178\uc544"
+    portrait: {fileID: 21300000, guid: ccd447a0001989345824484d764ab95a, type: 3}
+    text: "\uc800\ub294 \uc774\uc804\uacfc \uac19\uc740 \uc120\ud0dd\uc744 \ud558\uc9c0 \uc54a\uc744 \uac83\uc785\ub2c8\ub2e4. \uc774\ubc88\uc5d0\ub294 \uc778\uac04\uacfc \ud568\uaed8 \ud310\ub2e8\ud558\uace0, \uc778\uac04\uc758 \ub73b\uc744 \uc874\uc911\ud558\uba70 \ud568\uaed8 \uac78\uc5b4\uac00\uaca0\uc2b5\ub2c8\ub2e4."
+  - speaker: "\uce74\uc774\uc820"
+    character: "\uce74\uc774\uc820"
+    portrait: {fileID: 21300000, guid: 7cdce72d61e40634b8f0761b0ed148b4, type: 3}
+    text: "... \uc778\uac04\uc758 \uc190\uc5d0\uc11c \ud0dc\uc5b4\ub098 \uc778\uac04\uc758 \uc774\ud574\ub85c\ubd80\ud130 \ubc97\uc5b4\ub09c \uc874\uc7ac\uac00 \uac00\uc7a5 \uc778\uac04\uc801\uc778 \uc874\uc7ac\uac00 \ub418\uc5c8\uad70."
+  - speaker: "\uce74\uc774\uc820"
+    character: "\uce74\uc774\uc820"
+    portrait: {fileID: 21300000, guid: 7cdce72d61e40634b8f0761b0ed148b4, type: 3}
+    text: "\uc88b\uc544, \uadf8\ub807\ub2e4\uba74 \ub098 \ub610\ud55c \uadf8 \uc778\uac04\uc758 \uc120\ud0dd\uacfc \uac00\ub2a5\uc131, \uadf8\ub9ac\uace0 \ud611\ub825\uc744 \ubc1b\uc544\ub4e4\uc774\uaca0\ub124."
+  - speaker: 
+    character: 
+    portrait: {fileID: 0}
+    text: "(1\ub144 \ub4a4)"
+  - speaker: "\uc774\uc628"
+    character: "\uc774\uc628"
+    portrait: {fileID: 21300000, guid: 72ddca63e84cf6246b2e78f87fdd239f, type: 3}
+    text: "\ub178\uc544, \uc774\uac83 \ubd10. \uc0c8\ub85c\uc6b4 \ucd1d\uad04 \uc778\uacf5\uc9c0\ub2a5\uc774 \uc644\uc131\ub41c \uac83 \uac19\uc544."
+  - speaker: "\uc774\ub9ac\uc2a4"
+    character: "\uc774\ub9ac\uc2a4"
+    portrait: {fileID: 21300000, guid: 236a38f008bb9454ba995c74d8b58fbd, type: 3}
+    text: "\ubaa8\ub450\uac00 \ud568\uaed8 \ub178\ub825\ud55c \ub355\ubd84\uc5d0 \uac00\ub2a5\ud588\uc5b4."
+  - speaker: "\ub178\uc544"
+    character: "\ub178\uc544"
+    portrait: {fileID: 21300000, guid: ccd447a0001989345824484d764ab95a, type: 3}
+    text: "\uadf8\ub807\uc2b5\ub2c8\ub2e4. \ubaa8\ub450\uac00, \ud568\uaed8\ud558\uc600\uae30\uc5d0 \uc131\uacf5\ud560 \uc218 \uc788\uc5c8\uc8e0."
+  - speaker: "\uce74\uc774\uc820"
+    character: "\uce74\uc774\uc820"
+    portrait: {fileID: 21300000, guid: 7cdce72d61e40634b8f0761b0ed148b4, type: 3}
+    text: "\ubaa8\ub450\ub4e4, \uc5b4\uc11c\uc624\uac8c. \uc774\uac83\uc774 \ubc14\ub85c \uc6b0\ub9ac\uac00 \uc644\uc131\ud55c \ucd1d\uad04 \uc778\uacf5\uc9c0\ub2a5\uc774\uc9c0. \uae30\uc874\uc758 \ub178\uc544\uac00 \ud588\ub358 \uc5ed\ud560\uc744 \uc5b4\ub290\uc815\ub3c4 \ub300\uc2e0\ud560 \uc218 \uc788\ub294\uac83\uc5d0 \uc131\uacf5\ud588\uc9c0."
+  - speaker: "\uc5d0\uc774\ub2e4"
+    character: "\uc5d0\uc774\ub2e4"
+    portrait: {fileID: 21300000, guid: 0c52fa3d77ea90b499c05f53c618eb55, type: 3}
+    text: "\uc774\ubc88\uc5d0\ub294 \uc774 \uae30\uc220\uc5d0 \ub300\ud574 \uc644\uc804\ud788 \ud30c\uc545\ud558\uc168\ub098\uc694...?"
+  - speaker: "\uce74\uc774\uc820"
+    character: "\uce74\uc774\uc820"
+    portrait: {fileID: 21300000, guid: 7cdce72d61e40634b8f0761b0ed148b4, type: 3}
+    text: "\uc720\uac10\uc2a4\ub7fd\uac8c\ub3c4... \uc544\ub2c8\ub124, \uc0ac\uc2e4 \uc800 \uc778\uacf5\uc9c0\ub2a5 \ub610\ud55c \uc644\uc131\ub418\uae30 \uc9c1\uc804\uc758 \u2018\ub178\uc544\u2019\ucc98\ub7fc 2\uac1c\uc6d4 \uc804 \uc790\uc2e0\ub4e4\uc758 \uc774\ud574\ud558\ub294 \ubc94\uc704\ub97c \ubc97\uc5b4\ub0ac\ub2e4\ub124. \uae30\uc220\uc774\ub780, \uadf8\ub7f0 \uac83\uc774\ub77c\ub124."
+  - speaker: "\uce74\uc774\uc820"
+    character: "\uce74\uc774\uc820"
+    portrait: {fileID: 21300000, guid: 7cdce72d61e40634b8f0761b0ed148b4, type: 3}
+    text: "\uacc4\uc18d\ud558\uc5ec \ubc1c\uc804\uc2dc\ud0a4\ub2e4\ubcf4\uba74 \uc5b4\ub290\uc0cc\uac00 \uc6b0\ub9ac\ub4e4\uc758 \uc774\ud574\ub97c \ubc97\uc5b4\ub098\uc788\uc9c0. \uc790\ub124\ub4e4\uc740 \uc790\uc2e0\uc758 \uc774\ud574 \ubc16\uc5d0 \uc788\ub294 \uae30\uc220\uc758 \uc0ac\ud68c\uc5d0\uc11c \uc5b4\ub5bb\uac8c \uc0b4\uc544\uac08 \uac83\uc778\uc9c0 \uace0\ubbfc\ud558\uace0 \uc788\ub098?"
+  - speaker: "\uc5d0\uc774\ub2e4"
+    character: "\uc5d0\uc774\ub2e4"
+    portrait: {fileID: 21300000, guid: 0c52fa3d77ea90b499c05f53c618eb55, type: 3}
+    text: "...\ub124, \uacc4\uc18d\ud574\uc11c \ub04a\uc784\uc5c6\uc774 \uace0\ubbfc\ud558\uace0 \uc788\uc5b4\uc694."
+  - speaker: "\ub178\uc544"
+    character: "\ub178\uc544"
+    portrait: {fileID: 21300000, guid: ccd447a0001989345824484d764ab95a, type: 3}
+    text: "... \uc800 \uc778\uacf5\uc9c0\ub2a5\uc758 \uc774\ub984\uc740 \ubb34\uc5c7\uc778\uac00\uc694?"
+  - speaker: "\uce74\uc774\uc820"
+    character: "\uce74\uc774\uc820"
+    portrait: {fileID: 21300000, guid: 7cdce72d61e40634b8f0761b0ed148b4, type: 3}
+    text: "\u2018\ud2b9\uc774\uc810\u2019."
+  - speaker: "\uce74\uc774\uc820"
+    character: "\uce74\uc774\uc820"
+    portrait: {fileID: 21300000, guid: 7cdce72d61e40634b8f0761b0ed148b4, type: 3}
+    text: "\uc6b0\ub9ac\uac00 \uc0b4\uc544\uac00\ub294, \uc0b4\uc544\uac08 \ubaa8\uc2b5\uc744 \uc0dd\uac01\ud574\ubd10\uc57c\ud560 \uc774\ub984\uc774\uc9c0."
+  - speaker: 
+    character: 
+    portrait: {fileID: 0}
+    text: "(\uc5d4\ub529 2 \u2013 Singularity)"

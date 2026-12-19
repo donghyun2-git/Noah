@@ -1,0 +1,689 @@
+fileFormatVersion: 2
+guid: f3d65f8f3baa09a4ba46a6d98e403af0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4465394992341205634
+    second: "E \uD074\uB9AD \uBC84\uD2BC_0"
+  - first:
+      213: 4983427555743068768
+    second: "E \uD074\uB9AD \uBC84\uD2BC_1"
+  - first:
+      213: -8100500141259586638
+    second: "E \uD074\uB9AD \uBC84\uD2BC_2"
+  - first:
+      213: -8282935895213223840
+    second: "E \uD074\uB9AD \uBC84\uD2BC_3"
+  - first:
+      213: 8336431382443649204
+    second: "E \uD074\uB9AD \uBC84\uD2BC_4"
+  - first:
+      213: 3730451980838599063
+    second: "E \uD074\uB9AD \uBC84\uD2BC_5"
+  - first:
+      213: 9050236438385168008
+    second: "E \uD074\uB9AD \uBC84\uD2BC_6"
+  - first:
+      213: -534155994439463100
+    second: "E \uD074\uB9AD \uBC84\uD2BC_7"
+  - first:
+      213: 9109542910924604773
+    second: "E \uD074\uB9AD \uBC84\uD2BC_8"
+  - first:
+      213: -9012820522646906010
+    second: "E \uD074\uB9AD \uBC84\uD2BC_9"
+  - first:
+      213: 1973368689201105790
+    second: "E \uD074\uB9AD \uBC84\uD2BC_10"
+  - first:
+      213: -1728995726633587171
+    second: "E \uD074\uB9AD \uBC84\uD2BC_11"
+  - first:
+      213: -7959585625567045191
+    second: "E \uD074\uB9AD \uBC84\uD2BC_12"
+  - first:
+      213: -6311315989048204046
+    second: "E \uD074\uB9AD \uBC84\uD2BC_13"
+  - first:
+      213: -8091929326708336610
+    second: "E \uD074\uB9AD \uBC84\uD2BC_14"
+  - first:
+      213: -3025915652924062851
+    second: "E \uD074\uB9AD \uBC84\uD2BC_15"
+  - first:
+      213: 523189641010935424
+    second: "E \uD074\uB9AD \uBC84\uD2BC_16"
+  - first:
+      213: -6204589452791225884
+    second: "E \uD074\uB9AD \uBC84\uD2BC_17"
+  - first:
+      213: -8393141373750271323
+    second: "E \uD074\uB9AD \uBC84\uD2BC_18"
+  - first:
+      213: -3341976328144635016
+    second: "E \uD074\uB9AD \uBC84\uD2BC_19"
+  - first:
+      213: 8863850628963845777
+    second: "E \uD074\uB9AD \uBC84\uD2BC_20"
+  - first:
+      213: 4197934509268759266
+    second: "E \uD074\uB9AD \uBC84\uD2BC_21"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1500
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "E \uD074\uB9AD \uBC84\uD2BC_0"
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 959
+        width: 35
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2824e4c361548fd30800000000000000
+      internalID: 4465394992341205634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "E \uD074\uB9AD \uBC84\uD2BC_1"
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 957
+        width: 153
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06275f765f0b82540800000000000000
+      internalID: 4983427555743068768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "E \uD074\uB9AD \uBC84\uD2BC_2"
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 983
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b388313a0e359f80800000000000000
+      internalID: -8100500141259586638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "E \uD074\uB9AD \uBC84\uD2BC_3"
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 991
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 060db7c20b91d0d80800000000000000
+      internalID: -8282935895213223840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "E \uD074\uB9AD \uBC84\uD2BC_4"
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 897
+        width: 65
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b8e8fc8c24f0b370800000000000000
+      internalID: 8336431382443649204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "E \uD074\uB9AD \uBC84\uD2BC_5"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 23
+        width: 467
+        height: 963
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7997981df4a35c330800000000000000
+      internalID: 3730451980838599063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "E \uD074\uB9AD \uBC84\uD2BC_6"
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 927
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88e8e3b2716e89d70800000000000000
+      internalID: 9050236438385168008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "E \uD074\uB9AD \uBC84\uD2BC_7"
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 933
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44f4ac004fb4698f0800000000000000
+      internalID: -534155994439463100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "E \uD074\uB9AD \uBC84\uD2BC_8"
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 937
+        width: 39
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 565c6d753099b6e70800000000000000
+      internalID: 9109542910924604773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "E \uD074\uB9AD \uBC84\uD2BC_9"
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 832
+        width: 195
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66bd7439c770ce280800000000000000
+      internalID: -9012820522646906010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "E \uD074\uB9AD \uBC84\uD2BC_10"
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 455
+        width: 201
+        height: 503
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7bc5b21e50d26b10800000000000000
+      internalID: 1973368689201105790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "E \uD074\uB9AD \uBC84\uD2BC_11"
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 17
+        width: 1037
+        height: 855
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1e26d71c8f5108e0800000000000000
+      internalID: -1728995726633587171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "E \uD074\uB9AD \uBC84\uD2BC_12"
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 741
+        width: 39
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b955c49b0fd98190800000000000000
+      internalID: -7959585625567045191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "E \uD074\uB9AD \uBC84\uD2BC_13"
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 807
+        width: 43
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f4e987fb83b968a0800000000000000
+      internalID: -6311315989048204046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "E \uD074\uB9AD \uBC84\uD2BC_14"
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 639
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e18dbf57621b3bf80800000000000000
+      internalID: -8091929326708336610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "E \uD074\uB9AD \uBC84\uD2BC_15"
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 639
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d73ca23eeb9c106d0800000000000000
+      internalID: -3025915652924062851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "E \uD074\uB9AD \uBC84\uD2BC_16"
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 447
+        width: 105
+        height: 315
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 086fe9ed43eb24700800000000000000
+      internalID: 523189641010935424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "E \uD074\uB9AD \uBC84\uD2BC_17"
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 582
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e16e3914ced4e9a0800000000000000
+      internalID: -6204589452791225884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "E \uD074\uB9AD \uBC84\uD2BC_18"
+      rect:
+        serializedVersion: 2
+        x: 1208
+        y: 239
+        width: 125
+        height: 197
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a22bfba362958b80800000000000000
+      internalID: -8393141373750271323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "E \uD074\uB9AD \uBC84\uD2BC_19"
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 171
+        width: 15
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87bbc217c3aee91d0800000000000000
+      internalID: -3341976328144635016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "E \uD074\uB9AD \uBC84\uD2BC_20"
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 149
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19643813f29b20b70800000000000000
+      internalID: 8863850628963845777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "E \uD074\uB9AD \uBC84\uD2BC_21"
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 79
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e2715fc13f024a30800000000000000
+      internalID: 4197934509268759266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "E \uD074\uB9AD \uBC84\uD2BC_0": 4465394992341205634
+      "E \uD074\uB9AD \uBC84\uD2BC_1": 4983427555743068768
+      "E \uD074\uB9AD \uBC84\uD2BC_10": 1973368689201105790
+      "E \uD074\uB9AD \uBC84\uD2BC_11": -1728995726633587171
+      "E \uD074\uB9AD \uBC84\uD2BC_12": -7959585625567045191
+      "E \uD074\uB9AD \uBC84\uD2BC_13": -6311315989048204046
+      "E \uD074\uB9AD \uBC84\uD2BC_14": -8091929326708336610
+      "E \uD074\uB9AD \uBC84\uD2BC_15": -3025915652924062851
+      "E \uD074\uB9AD \uBC84\uD2BC_16": 523189641010935424
+      "E \uD074\uB9AD \uBC84\uD2BC_17": -6204589452791225884
+      "E \uD074\uB9AD \uBC84\uD2BC_18": -8393141373750271323
+      "E \uD074\uB9AD \uBC84\uD2BC_19": -3341976328144635016
+      "E \uD074\uB9AD \uBC84\uD2BC_2": -8100500141259586638
+      "E \uD074\uB9AD \uBC84\uD2BC_20": 8863850628963845777
+      "E \uD074\uB9AD \uBC84\uD2BC_21": 4197934509268759266
+      "E \uD074\uB9AD \uBC84\uD2BC_3": -8282935895213223840
+      "E \uD074\uB9AD \uBC84\uD2BC_4": 8336431382443649204
+      "E \uD074\uB9AD \uBC84\uD2BC_5": 3730451980838599063
+      "E \uD074\uB9AD \uBC84\uD2BC_6": 9050236438385168008
+      "E \uD074\uB9AD \uBC84\uD2BC_7": -534155994439463100
+      "E \uD074\uB9AD \uBC84\uD2BC_8": 9109542910924604773
+      "E \uD074\uB9AD \uBC84\uD2BC_9": -9012820522646906010
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

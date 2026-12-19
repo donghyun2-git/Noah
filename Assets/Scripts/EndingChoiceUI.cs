@@ -1,0 +1,337 @@
+using System.Collections;
+using System.Linq;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+// 마지막 엔딩 연출 (씬에 따로 놓을 필요 없음, 실행 중에 화면을 스스로 만듦)
+// 단서 12개를 모두 모은 뒤 T키 → InventoryUI가 EndingChoiceUI.Begin() 호출
+//  1. 최종 그림(임시)이 나타남 → 잠시 후(또는 아무 키/클릭)
+//  2. 검은 화면이 서서히 덮임 → 파란 NOA 화면 + 받아들인다 / 거절한다 버튼
+//  3. 버튼을 누르면 그 엔딩 그림이 나오고 그 위에 엔딩 대사(대화창)가 나옴
+//  4. 대사가 끝나면 THE END → 아무 키나 누르면 처음 화면(Title_Scene)으로
+// 이 Canvas는 Sort Order 5라서 대화창(10)이 항상 그림 위에 나옴
+public class EndingChoiceUI : MonoBehaviour
+{
+    public const int RequiredClues = 12;
+
+    public static EndingChoiceUI Instance { get; private set; }
+    public static bool IsOpen { get; private set; }   // 엔딩 중이면 true (이동, 조사, ESC 막을 때 사용)
+
+    [Header("그림 (Resources 폴더 기준 경로, 확장자 없이)")]
+    [SerializeField] private string finalImagePath = "Endings/final_temp";     // 단서 12개를 모았을 때 나오는 그림 (임시)
+    [SerializeField] private string frameImagePath = "Title/title_bg";         // 선택 화면의 파란 NOA 화면
+    [SerializeField] private string acceptButtonPath = "Endings/btn_accept";
+    [SerializeField] private string rejectButtonPath = "Endings/btn_reject";
+    [SerializeField] private string acceptImagePath = "Endings/ending_accept"; // 받아들인다 → 엔딩 1 (어두운 그림)
+    [SerializeField] private string rejectImagePath = "Endings/ending_reject"; // 거절한다 → 엔딩 2 (밝은 그림)
+
+    [Header("엔딩 대사")]
+    [SerializeField] private string acceptDialoguePath = "Endings/Dialogue_엔딩1";
+    [SerializeField] private string rejectDialoguePath = "Endings/Dialogue_엔딩2";
+
+    [Header("시간")]
+    [SerializeField] private float fadeDuration = 1.2f;
+    [SerializeField] private float finalImageHold = 2.5f;   // 최종 그림을 보여 주는 시간
+
+    [SerializeField] private string titleScene = "Title_Scene";
+
+    private CanvasGroup finalLayer, blackLayer, choiceLayer, endingLayer, endLayer;
+    private Image endingImage;
+    private Button acceptButton, rejectButton;
+    private TextMeshProUGUI pressKeyText;
+
+    // ---------- 바깥에서 부르는 것 ----------
+
+    // 서로 다른 단서를 12개 이상 모았는지
+    public static bool HasAllClues()
+    {
+        var cm = ClueManager.Instance;
+        if (cm == null) return false;
+        return cm.Collected.Where(c => c != null).Distinct().Count() >= RequiredClues;
+    }
+
+    // 엔딩 시작
+    public static void Begin()
+    {
+        if (IsOpen) return;
+        if (Instance == null) new GameObject("EndingChoiceUI").AddComponent<EndingChoiceUI>();
+        Instance.StartCoroutine(Instance.Run());
+    }
+
+    // 예전 방식(ClueBoard의 Opens Ending Choice)에서 불러도 같은 연출
+    public void Show() => Begin();
+
+    // ---------- 흐름 ----------
+
+    private void Awake()
+    {
+        Instance = this;
+        IsOpen = false;
+        EnsureEventSystem();
+        BuildUI();
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance != this) return;
+        Instance = null;
+        IsOpen = false;
+    }
+
+    private IEnumerator Run()
+    {
+        IsOpen = true;
+        Time.timeScale = 1f;
+        blackLayer.blocksRaycasts = true;   // 뒤쪽 UI 클릭 막기
+
+        // 1. 최종 그림
+        yield return Fade(finalLayer, 0f, 1f, fadeDuration * 0.7f);
+        yield return null;
+        for (float t = 0f; t < finalImageHold && !AnyKeyPressed(); t += Time.unscaledDeltaTime)
+            yield return null;
+
+        // 2. 검은 화면 → 파란 NOA 화면 + 버튼
+        yield return Fade(blackLayer, 0f, 1f, fadeDuration);
+        finalLayer.alpha = 0f;
+        yield return Fade(choiceLayer, 0f, 1f, fadeDuration * 0.6f);
+        SetInteractive(choiceLayer, true);
+    }
+
+    private void Choose(string imagePath, string dialoguePath)
+    {
+        SetInteractive(choiceLayer, false);
+        StartCoroutine(PlayEnding(imagePath, dialoguePath));
+    }
+
+    private IEnumerator PlayEnding(string imagePath, string dialoguePath)
+    {
+        yield return Fade(choiceLayer, 1f, 0f, fadeDuration * 0.5f);
+
+        // 3. 엔딩 그림이 서서히 나타나고 그 위에 대사
+        endingImage.sprite = LoadSprite(imagePath);
+        yield return Fade(endingLayer, 0f, 1f, fadeDuration);
+
+        var ending = Resources.Load<DialogueData>(dialoguePath);
+        if (ending == null) Debug.LogWarning($"[EndingChoiceUI] Resources/{dialoguePath} 대사를 찾지 못했습니다.");
+
+        if (ending != null && ending.lines.Count > 0 && DialogueManager.Instance != null)
+            DialogueManager.Instance.StartDialogue(ending.lines, () => StartCoroutine(EndRoutine()));
+        else
+            StartCoroutine(EndRoutine());
+    }
+
+    private IEnumerator EndRoutine()
+    {
+        // 4. 그림이 사라지고 THE END
+        yield return new WaitForSecondsRealtime(0.5f);
+        yield return Fade(endingLayer, 1f, 0f, fadeDuration);
+        pressKeyText.alpha = 0f;
+        yield return Fade(endLayer, 0f, 1f, fadeDuration);
+
+        yield return new WaitForSecondsRealtime(1.5f);
+        pressKeyText.alpha = 1f;
+        while (!AnyKeyPressed()) yield return null;
+
+        ReturnToTitle();
+    }
+
+    private void ReturnToTitle()
+    {
+        Time.timeScale = 1f;
+
+        // 처음부터 다시 할 수 있도록 단서와 이벤트 기록을 지움
+        if (ClueManager.Instance != null) Destroy(ClueManager.Instance.gameObject);
+        if (StoryEventManager.Instance != null) Destroy(StoryEventManager.Instance.gameObject);
+
+        if (Application.CanStreamedLevelBeLoaded(titleScene))
+            SceneManager.LoadScene(titleScene);
+        else
+            Debug.LogWarning($"[EndingChoiceUI] {titleScene}이 Build Profiles의 Scene List에 없습니다.");
+    }
+
+    // ---------- 화면 만들기 ----------
+
+    private void BuildUI()
+    {
+        var canvasGo = new GameObject("EndingCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+        canvasGo.transform.SetParent(transform, false);
+
+        var canvas = canvasGo.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 5;   // 대화창(10)보다 아래
+
+        var scaler = canvasGo.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920, 1080);
+        scaler.matchWidthOrHeight = 0.5f;
+
+        var root = canvasGo.transform;
+
+        // 그리는 순서: 최종 그림 → 검은 화면 → 선택 화면 → 엔딩 그림 → THE END
+        finalLayer = CreateLayer("FinalImage", root);
+        var finalImg = CreateImage("Image", finalLayer.transform, LoadSprite(finalImagePath));
+        Stretch(finalImg.rectTransform, 0f);
+        finalImg.preserveAspect = true;
+
+        blackLayer = CreateLayer("Black", root);
+        var black = blackLayer.gameObject.AddComponent<Image>();
+        black.color = Color.black;
+
+        // 선택 화면: 검은 바탕 위에 파란 NOA 화면(화면의 90%)
+        choiceLayer = CreateLayer("Choice", root);
+        var frameArea = new GameObject("FrameArea", typeof(RectTransform)).GetComponent<RectTransform>();
+        frameArea.SetParent(choiceLayer.transform, false);
+        Stretch(frameArea, 0.05f);
+
+        var frameSprite = LoadSprite(frameImagePath);
+        var frame = CreateImage("Frame", frameArea, frameSprite);
+        Stretch(frame.rectTransform, 0f);
+        var fitter = frame.gameObject.AddComponent<AspectRatioFitter>();
+        fitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+        fitter.aspectRatio = frameSprite != null ? frameSprite.rect.width / frameSprite.rect.height : 16f / 9f;
+
+        // 버튼은 파란 화면 왼쪽 패널, NOA 로고 아래
+        acceptButton = CreateButton("AcceptButton", frame.transform, LoadSprite(acceptButtonPath), 0.50f);
+        rejectButton = CreateButton("RejectButton", frame.transform, LoadSprite(rejectButtonPath), 0.37f);
+        acceptButton.onClick.AddListener(() => Choose(acceptImagePath, acceptDialoguePath));
+        rejectButton.onClick.AddListener(() => Choose(rejectImagePath, rejectDialoguePath));
+
+        endingLayer = CreateLayer("EndingImage", root);
+        endingImage = CreateImage("Image", endingLayer.transform, null);
+        Stretch(endingImage.rectTransform, 0f);
+        endingImage.preserveAspect = true;
+
+        endLayer = CreateLayer("TheEnd", root);
+        var theEnd = CreateText("Title", endLayer.transform, "THE END", 96, new Vector2(0.5f, 0.55f));
+        theEnd.characterSpacing = 12f;
+        pressKeyText = CreateText("PressKey", endLayer.transform, "아무 키나 누르면 처음 화면으로 돌아갑니다", 30, new Vector2(0.5f, 0.38f));
+        pressKeyText.color = new Color(0.65f, 0.85f, 1f, 1f);
+
+        SetInteractive(choiceLayer, false);
+    }
+
+    private static CanvasGroup CreateLayer(string name, Transform parent)
+    {
+        var go = new GameObject(name, typeof(RectTransform), typeof(CanvasGroup));
+        go.transform.SetParent(parent, false);
+        Stretch((RectTransform)go.transform, 0f);
+        var group = go.GetComponent<CanvasGroup>();
+        group.alpha = 0f;
+        group.interactable = false;
+        group.blocksRaycasts = false;
+        return group;
+    }
+
+    private static Image CreateImage(string name, Transform parent, Sprite sprite)
+    {
+        var go = new GameObject(name, typeof(RectTransform), typeof(Image));
+        go.transform.SetParent(parent, false);
+        var img = go.GetComponent<Image>();
+        img.sprite = sprite;
+        img.raycastTarget = false;
+        return img;
+    }
+
+    private static Button CreateButton(string name, Transform parent, Sprite sprite, float y)
+    {
+        var img = CreateImage(name, parent, sprite);
+        img.raycastTarget = true;
+
+        // 가로는 파란 화면 폭의 23%, 세로는 그림 비율에 맞춤
+        var rt = img.rectTransform;
+        rt.anchorMin = new Vector2(0.15f - 0.115f, y);
+        rt.anchorMax = new Vector2(0.15f + 0.115f, y);
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
+        var fitter = img.gameObject.AddComponent<AspectRatioFitter>();
+        fitter.aspectMode = AspectRatioFitter.AspectMode.WidthControlsHeight;
+        fitter.aspectRatio = sprite != null ? sprite.rect.width / sprite.rect.height : 4.3f;
+
+        var button = img.gameObject.AddComponent<Button>();
+        var colors = button.colors;
+        colors.normalColor = new Color(0.85f, 0.85f, 0.85f, 1f);   // 평소엔 살짝 어둡게
+        colors.highlightedColor = Color.white;                     // 마우스를 올리면 밝게
+        colors.pressedColor = new Color(0.6f, 0.9f, 1f, 1f);
+        colors.selectedColor = Color.white;
+        button.colors = colors;
+        return button;
+    }
+
+    private static TextMeshProUGUI CreateText(string name, Transform parent, string text, float size, Vector2 anchor)
+    {
+        var go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
+        go.transform.SetParent(parent, false);
+        var rt = (RectTransform)go.transform;
+        rt.anchorMin = anchor;
+        rt.anchorMax = anchor;
+        rt.sizeDelta = new Vector2(1600f, size * 1.6f);
+
+        var tmp = go.GetComponent<TextMeshProUGUI>();
+        var font = Resources.Load<TMP_FontAsset>("Fonts/Pretendard-Regular SDF");
+        if (font != null) tmp.font = font;
+        tmp.text = text;
+        tmp.fontSize = size;
+        tmp.alignment = TextAlignmentOptions.Center;
+        tmp.color = Color.white;
+        tmp.raycastTarget = false;
+        return tmp;
+    }
+
+    private static void Stretch(RectTransform rt, float margin)
+    {
+        rt.anchorMin = new Vector2(margin, margin);
+        rt.anchorMax = new Vector2(1f - margin, 1f - margin);
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
+    }
+
+    // 그림을 통째로 한 장의 스프라이트로 불러옴
+    // (Sprite Mode가 Multiple로 잘게 잘려 있어도 상관없음)
+    private static Sprite LoadSprite(string path)
+    {
+        var tex = Resources.Load<Texture2D>(path);
+        if (tex == null)
+        {
+            Debug.LogWarning($"[EndingChoiceUI] Resources/{path} 그림을 찾지 못했습니다.");
+            return null;
+        }
+        return Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
+    }
+
+    private static void EnsureEventSystem()
+    {
+        if (FindAnyObjectByType<EventSystem>() != null) return;
+        new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+    }
+
+    // ---------- 도움 함수 ----------
+
+    private static bool AnyKeyPressed()
+    {
+        var kb = Keyboard.current;
+        var mouse = Mouse.current;
+        return (kb != null && kb.anyKey.wasPressedThisFrame)
+            || (mouse != null && mouse.leftButton.wasPressedThisFrame);
+    }
+
+    private static void SetInteractive(CanvasGroup group, bool on)
+    {
+        group.interactable = on;
+        group.blocksRaycasts = on;
+    }
+
+    private static IEnumerator Fade(CanvasGroup group, float from, float to, float duration)
+    {
+        for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
+        {
+            group.alpha = Mathf.Lerp(from, to, t / duration);
+            yield return null;
+        }
+        group.alpha = to;
+    }
+}
