@@ -16,3 +16,5 @@ MonoBehaviour:
   clueB: {fileID: 11400000, guid: 31a0545e8de3d8849825f245cd4b2e06, type: 2}
   result: {fileID: 11400000, guid: f553b1c8cf2d4f8479aa036b0ef9d581, type: 2}
   resultMessage: "\uCD94\uB860 \uC131\uACF5! \uB2E8\uC11C 6\uC744 \uD68D\uB4DD\uD558\uC168\uC2B5\uB2C8\uB2E4!"
+  dialogue: {fileID: 11400000, guid: c15997807de64bbbb7d85629c7b92e11, type: 2}
+  opensEndingChoice: 0

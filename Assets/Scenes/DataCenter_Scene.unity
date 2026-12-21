@@ -445,7 +445,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClueObject
   data: {fileID: 11400000, guid: 97753f865b099774db51d504d3d4ea60, type: 2}
-  dialogue: {fileID: 0}
+  dialogue: {fileID: 11400000, guid: ecf8a013f3204468a0d8aa6a052e2710, type: 2}
 --- !u!1 &240013168
 GameObject:
   m_ObjectHideFlags: 0
@@ -523,7 +523,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClueObject
   data: {fileID: 11400000, guid: 97753f865b099774db51d504d3d4ea60, type: 2}
-  dialogue: {fileID: 0}
+  dialogue: {fileID: 11400000, guid: ecf8a013f3204468a0d8aa6a052e2710, type: 2}
 --- !u!4 &240013171
 Transform:
   m_ObjectHideFlags: 0
@@ -1049,19 +1049,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ebcc7bb769948a40af0ac2c7aabb68b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AbilityClueObject
-  normalDialogue: {fileID: 0}
+  normalDialogue: {fileID: 11400000, guid: 1a1f14fdf2844aa48b993bb1b1a667e2, type: 2}
   wrongAbilityDialogue: {fileID: 0}
   reactions:
   - ability: 0
     clue: {fileID: 0}
-    dialogue: {fileID: 0}
+    dialogue: {fileID: 11400000, guid: e16cbc9f533447e7a291a033c0657a22, type: 2}
     alreadyFoundDialogue: {fileID: 0}
     needsPreviousAbility: 0
     previousAbility: 0
     notReadyDialogue: {fileID: 0}
   - ability: 1
     clue: {fileID: 11400000, guid: 5e9c4ed33151d2b4fae2499ea908ce57, type: 2}
-    dialogue: {fileID: 0}
+    dialogue: {fileID: 11400000, guid: dd586d4151a3417db004f94eb6abb3fb, type: 2}
     alreadyFoundDialogue: {fileID: 0}
     needsPreviousAbility: 1
     previousAbility: 0
@@ -1776,6 +1776,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
   id: DataCenter
+--- !u!1 &1496010350
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1496010351}
+  - component: {fileID: 1496010352}
+  m_Layer: 0
+  m_Name: StoryEventManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1496010351
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1496010350}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.95307, y: -0.64189, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1496010352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1496010350}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 528a4c41c352c9a40bbaef8a39c41fec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryEventManager
+  leaveEvents: []
+  openingCutscene: {fileID: 11400000, guid: df1e578d5ad44e4fbded25f618de5407, type: 2}
 --- !u!1001 &1662945522
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1787,6 +1833,10 @@ PrefabInstance:
     - target: {fileID: 1441384421565281610, guid: b578cc1548a3acf4ba1bf02bd9540636, type: 3}
       propertyPath: m_Name
       value: GameUI
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441384421565281610, guid: b578cc1548a3acf4ba1bf02bd9540636, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2459572174796567142, guid: b578cc1548a3acf4ba1bf02bd9540636, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2484,3 +2534,4 @@ SceneRoots:
   - {fileID: 240013171}
   - {fileID: 868047343}
   - {fileID: 1022422488}
+  - {fileID: 1496010351}

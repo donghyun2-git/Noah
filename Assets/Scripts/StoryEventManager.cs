@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -24,22 +25,54 @@ public class StoryEventManager : MonoBehaviour
     private readonly HashSet<string> played = new HashSet<string>();
     [SerializeField] private DialogueData openingCutscene;
 
-    private void Start()
-    {
-        if (Instance != this) return;
-        if (openingCutscene != null && DialogueManager.Instance != null)
-            DialogueManager.Instance.StartDialogue(openingCutscene.lines);
-    }
-
+    // Opening Cutscene = 이 씬에 처음 들어왔을 때 한 번 나오는 대사
+    // 매니저는 첫 씬 것 하나만 남고, 다른 씬에 놓인 매니저는 자기 설정(입장 대사, Leave Events)을 넘겨주고 사라짐
     private void Awake()
     {
         if (Instance != null && Instance != this)
         {
+            Instance.TakeOver(this);
             Destroy(gameObject);
             return;
         }
         Instance = this;
+        homeScene = gameObject.scene.name;   // DontDestroyOnLoad 전에 원래 씬 이름 기억
         DontDestroyOnLoad(gameObject);
+    }
+
+    private string homeScene;
+
+    private void Start()
+    {
+        if (Instance != this) return;
+        PlayEnterDialogue(homeScene, openingCutscene);
+    }
+
+    private void TakeOver(StoryEventManager other)
+    {
+        foreach (var ev in other.leaveEvents)
+            if (ev != null && !leaveEvents.Exists(e => e.eventId == ev.eventId))
+                leaveEvents.Add(ev);
+
+        PlayEnterDialogue(other.gameObject.scene.name, other.openingCutscene);
+    }
+
+    private void PlayEnterDialogue(string sceneName, DialogueData dialogue)
+    {
+        if (dialogue == null) return;
+        string key = "enter:" + sceneName;
+        if (played.Contains(key)) return;   // 같은 방에 다시 들어오면 안 나옴
+        played.Add(key);
+        StartCoroutine(PlayWhenReady(dialogue));
+    }
+
+    private IEnumerator PlayWhenReady(DialogueData dialogue)
+    {
+        yield return null;   // 새 씬의 대화창이 준비될 때까지 한 프레임 기다림
+        while (SceneTransition.Instance != null && SceneTransition.Instance.IsTransitioning)
+            yield return null;   // 화면이 다 밝아진 뒤에 시작
+        if (DialogueManager.Instance != null)
+            DialogueManager.Instance.StartDialogue(dialogue);
     }
 
     // Door가 씬을 나가기 직전에 호출
@@ -68,8 +101,8 @@ public class StoryEventManager : MonoBehaviour
             onDone?.Invoke();
         };
 
-        if (ev.dialogue != null && ev.dialogue.lines.Count > 0 && DialogueManager.Instance != null)
-            DialogueManager.Instance.StartDialogue(ev.dialogue.lines, finish);
+        if (DialogueManager.Instance != null)
+            DialogueManager.Instance.StartDialogue(ev.dialogue, finish);
         else
             finish();
     }

@@ -44,6 +44,19 @@ public class DialogueManager : MonoBehaviour
         return p != null ? p.portrait : null;
     }
 
+    // 대화 시작: 대사 파일(DialogueData)을 넘기면 그 안의 대사들이 순서대로 대화창에 나옴
+    // 대사 파일이 비어 있거나 없으면 대화창 없이 finished만 바로 실행
+    public void StartDialogue(DialogueData data, System.Action finished = null)
+    {
+        if (data == null || data.lines == null || data.lines.Count == 0)
+        {
+            finished?.Invoke();
+            return;
+        }
+        StartDialogue(data.lines, finished);
+    }
+
+    // 코드에서 즉석으로 만든 대사용 (예: "단서 X를 획득했습니다!")
     public void StartDialogue(IEnumerable<DialogueLine> newLines, System.Action finished = null)
     {
         // 이미 대화 중이면 지금 대사 뒤에 이어 붙이고, 끝났을 때 할 일도 순서대로 실행

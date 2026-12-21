@@ -36,10 +36,6 @@ MonoBehaviour:
   - speaker: 
     character: 
     portrait: {fileID: 0}
-    text: "(\ub2e8\uc11c\ub97c \ud68d\ub4dd\ud588\ub2e4.)"
-  - speaker: 
-    character: 
-    portrait: {fileID: 0}
     text: "(I\ud0a4\ub97c \ub204\ub974\uba74 \uc778\ubca4\ud1a0\ub9ac\ub97c \uc5f4 \uc218 \uc788\ub2e4.)"
   - speaker: 
     character: 

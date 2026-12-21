@@ -45,7 +45,6 @@ public class AbilityClueObject : MonoBehaviour, IAbilityInteractable, IInteracta
 
     private void Show(DialogueData data, System.Action onFinished = null)
     {
-        if (data == null || data.lines.Count == 0) { onFinished?.Invoke(); return; }
-        DialogueManager.Instance.StartDialogue(data.lines, onFinished);
+        DialogueManager.Instance.StartDialogue(data, onFinished);
     }
 }

@@ -1698,7 +1698,7 @@ Transform:
   m_GameObject: {fileID: 1145308191}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.17, y: 0.33, z: 0}
+  m_LocalPosition: {x: 5.21, y: 2.8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1738,7 +1738,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.051721275, y: -0.025860608}
+  m_Offset: {x: 0.8079215, y: -0.19457555}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -1748,7 +1748,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.5862304, y: 1.1810242}
+  m_Size: {x: 2.305516, y: 1.5184541}
   m_EdgeRadius: 0
 --- !u!114 &1145308194
 MonoBehaviour:
@@ -1762,15 +1762,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7110c7b31d7ea864ca6377be7b6f6193, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TalkObject
-  lines:
-  - speaker: A
-    character: 
-    portrait: {fileID: 0}
-    text: AAAAAAAAAAA
-  - speaker: B
-    character: 
-    portrait: {fileID: 0}
-    text: BBBBBBBBBBBBBBBBBb
+  dialogue: {fileID: 11400000, guid: 9cc474f36e88498b95418d150ca7fe52, type: 2}
 --- !u!1 &1232297001
 GameObject:
   m_ObjectHideFlags: 0
@@ -2501,19 +2493,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ebcc7bb769948a40af0ac2c7aabb68b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AbilityClueObject
-  normalDialogue: {fileID: 0}
+  normalDialogue: {fileID: 11400000, guid: 166a5effd89649ba889571af08fcc843, type: 2}
   wrongAbilityDialogue: {fileID: 0}
   reactions:
   - ability: 0
     clue: {fileID: 11400000, guid: 4d966a9c39f7c4d4a94f2aa2cba99e09, type: 2}
-    dialogue: {fileID: 0}
+    dialogue: {fileID: 11400000, guid: 506a89d4c93f4343a2afb20bf6aca05a, type: 2}
     alreadyFoundDialogue: {fileID: 0}
     needsPreviousAbility: 0
     previousAbility: 0
     notReadyDialogue: {fileID: 0}
   - ability: 1
     clue: {fileID: 11400000, guid: c6f55d54d02b9f748b2ec95b68847bdd, type: 2}
-    dialogue: {fileID: 0}
+    dialogue: {fileID: 11400000, guid: 69a6ed5e46a34818b98b5d7df820d610, type: 2}
     alreadyFoundDialogue: {fileID: 0}
     needsPreviousAbility: 0
     previousAbility: 0
@@ -2808,7 +2800,9 @@ GameObject:
   - component: {fileID: 2075080645}
   - component: {fileID: 2075080646}
   m_Layer: 0
-  m_Name: StoryEventManager
+  m_Name: "\uADF8\uB9AC\uACE0 \uAD81\uAE08\uD55C \uAC8C Github desktop\uC744 \uC774\uC6A9\uD574\uC11C
+    \uB370\uC2A4\uD06C\uD0D1\uC5D0\uC11C \uD588\uB358 \uC791\uC5C5\uC744 \uADF8\uB300\uB85C
+    \uB178\uD2B8\uBD81\uC5D0\uC11C \uC774\uC5B4\uC11C \uD560 \uC218 \uC788\uC5B4?"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2845,7 +2839,7 @@ MonoBehaviour:
   - eventId: leave_first_room
     fromScene: Spawn_Scene
     toScene: Corridor_Scene
-    dialogue: {fileID: 11400000, guid: b3503c2ed270f7e4aaf56b94572ed9bb, type: 2}
+    dialogue: {fileID: 11400000, guid: 94802a15f087475b8f9dd476c42bee9c, type: 2}
     clue: {fileID: 11400000, guid: 30de8717133371d4eb7b9567d8b886f9, type: 2}
   openingCutscene: {fileID: 11400000, guid: b3503c2ed270f7e4aaf56b94572ed9bb, type: 2}
 --- !u!1 &2075581665
@@ -2982,6 +2976,10 @@ PrefabInstance:
     - target: {fileID: 1441384421565281610, guid: b578cc1548a3acf4ba1bf02bd9540636, type: 3}
       propertyPath: m_Name
       value: GameUI
+      objectReference: {fileID: 0}
+    - target: {fileID: 1441384421565281610, guid: b578cc1548a3acf4ba1bf02bd9540636, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2459572174796567142, guid: b578cc1548a3acf4ba1bf02bd9540636, type: 3}
       propertyPath: m_LocalPosition.x

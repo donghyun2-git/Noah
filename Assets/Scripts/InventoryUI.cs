@@ -12,6 +12,12 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] private Transform slotGrid;
     [SerializeField] private ClueSlotUI[] clueSlots;
 
+    [Header("엔딩")]
+    [SerializeField] private DialogueData endingImageDialogue;   // 단서 12개 + T키 → 삽화가 나올 때 같이 뜨는 대사
+    [SerializeField] private DialogueData endingFinalDialogue;   // 검은 화면에서 선택지 전에 나오는 대사 (비우면 바로 선택지)
+    [SerializeField] private DialogueData acceptEndingDialogue;  // 받아들인다 → Dialogue_엔딩1
+    [SerializeField] private DialogueData rejectEndingDialogue;  // 거절한다 → Dialogue_엔딩2
+
     // 인벤토리나 단서판 중 하나라도 열려 있으면 true (이동, 조사 막을 때 사용)
     public bool IsOpen => inventory.activeSelf || clueBoard.activeSelf;
     public bool IsClueBoardOpen => clueBoard != null && clueBoard.activeSelf;   // 추리 음악용
@@ -62,7 +68,7 @@ public class InventoryUI : MonoBehaviour
 
                 inventory.SetActive(false);
                 clueBoard.SetActive(false);
-                EndingChoiceUI.Begin();
+                EndingChoiceUI.Begin(endingImageDialogue, endingFinalDialogue, acceptEndingDialogue, rejectEndingDialogue);
                 return;
             }
 

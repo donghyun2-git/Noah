@@ -504,6 +504,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameUI
       objectReference: {fileID: 0}
+    - target: {fileID: 1441384421565281610, guid: b578cc1548a3acf4ba1bf02bd9540636, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2459572174796567142, guid: b578cc1548a3acf4ba1bf02bd9540636, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.92838
@@ -640,7 +644,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ebcc7bb769948a40af0ac2c7aabb68b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AbilityClueObject
-  normalDialogue: {fileID: 0}
+  normalDialogue: {fileID: 11400000, guid: 6b749401f48848049cc70eb9058bf9eb, type: 2}
   wrongAbilityDialogue: {fileID: 0}
   reactions:
   - ability: 0
@@ -649,10 +653,10 @@ MonoBehaviour:
     alreadyFoundDialogue: {fileID: 0}
     needsPreviousAbility: 0
     previousAbility: 0
-    notReadyDialogue: {fileID: 0}
-  - ability: 0
+    notReadyDialogue: {fileID: 11400000, guid: d5ff594914f24748bdcbe163f6a14ec3, type: 2}
+  - ability: 1
     clue: {fileID: 11400000, guid: 3718769025070d14dbe12b3e7d24c210, type: 2}
-    dialogue: {fileID: 0}
+    dialogue: {fileID: 11400000, guid: 1b75b35eb3564935804ee77f85b4d3d5, type: 2}
     alreadyFoundDialogue: {fileID: 0}
     needsPreviousAbility: 1
     previousAbility: 0
@@ -1716,6 +1720,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 447732021}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1534074899
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1534074900}
+  - component: {fileID: 1534074901}
+  m_Layer: 0
+  m_Name: StoryEventManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1534074900
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1534074899}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.26245, y: -0.67687, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1534074901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1534074899}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 528a4c41c352c9a40bbaef8a39c41fec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StoryEventManager
+  leaveEvents: []
+  openingCutscene: {fileID: 11400000, guid: 30c14a09d85e4fd5985cfb9b29607b93, type: 2}
 --- !u!1 &1578295381
 GameObject:
   m_ObjectHideFlags: 0
@@ -1938,7 +1988,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClueObject
   data: {fileID: 11400000, guid: 8688eeafa6c4288479ec31dff1300c73, type: 2}
-  dialogue: {fileID: 0}
+  dialogue: {fileID: 11400000, guid: 6f2e88c1b6d748d9a45a6384362e5bdd, type: 2}
 --- !u!61 &2010405142
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2235,3 +2285,4 @@ SceneRoots:
   - {fileID: 2010405140}
   - {fileID: 671945987}
   - {fileID: 447732021}
+  - {fileID: 1534074900}

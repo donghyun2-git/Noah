@@ -21,7 +21,6 @@ public class ClueObject : MonoBehaviour, IInteractable
 
     private void Show(DialogueData d, System.Action onFinished = null)
     {
-        if (d == null || d.lines.Count == 0) { onFinished?.Invoke(); return; }
-        DialogueManager.Instance.StartDialogue(d.lines, onFinished);
+        DialogueManager.Instance.StartDialogue(d, onFinished);
     }
 }

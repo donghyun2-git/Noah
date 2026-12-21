@@ -111,8 +111,8 @@ public class ClueBoard : MonoBehaviour, IDropHandler
                 EndingChoiceUI.Instance.Show();
         };
 
-        if (combo.dialogue != null && combo.dialogue.lines.Count > 0 && DialogueManager.Instance != null)
-            DialogueManager.Instance.StartDialogue(combo.dialogue.lines, after);
+        if (DialogueManager.Instance != null)
+            DialogueManager.Instance.StartDialogue(combo.dialogue, after);
         else
             after();
     }

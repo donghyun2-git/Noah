@@ -57,7 +57,3 @@ MonoBehaviour:
     character: "\uc774\ub9ac\uc2a4"
     portrait: {fileID: 21300000, guid: 236a38f008bb9454ba995c74d8b58fbd, type: 3}
     text: "\uadf8\ub7ec\uac8c~ \uc6b4\uc774 \uc88b\uc740\uac78."
-  - speaker: 
-    character: 
-    portrait: {fileID: 0}
-    text: "(\ub2e8\uc11c\ub97c \ud68d\ub4dd\ud588\ub2e4.)"

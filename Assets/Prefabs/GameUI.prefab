@@ -121,6 +121,10 @@ MonoBehaviour:
   clueBoard: {fileID: 5897686944752415605}
   slotGrid: {fileID: 4139776831820270516}
   clueSlots: []
+  endingImageDialogue: {fileID: 11400000, guid: 07a647d2a996435199625a604ca9a3c3, type: 2}
+  endingFinalDialogue: {fileID: 0}
+  acceptEndingDialogue: {fileID: 11400000, guid: 0c4a4cf33b7a4ec4aff2c4f44e290493, type: 2}
+  rejectEndingDialogue: {fileID: 11400000, guid: 48ae269bacc44c049dca022d13199b8c, type: 2}
 --- !u!1 &626236314310026403
 GameObject:
   m_ObjectHideFlags: 0

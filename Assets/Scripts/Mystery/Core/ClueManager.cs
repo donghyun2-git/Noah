@@ -52,6 +52,10 @@ public class ClueManager : MonoBehaviour
         OnClueAdded?.Invoke(clue);
         ShowAcquiredMessage(clue);
 
+        // 단서마다 넣어 둔 획득 대사 (조사, 능력, 추론, 문 이벤트 어디서 얻든 똑같이 나옴)
+        if (clue.acquireDialogue != null && DialogueManager.Instance != null)
+            DialogueManager.Instance.StartDialogue(clue.acquireDialogue);
+
         if (HasClue(lastClue))
         {
             // 최종 장면 연출 시작

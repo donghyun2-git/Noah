@@ -13,10 +13,6 @@ MonoBehaviour:
   m_Name: "Dialogue_\uc2dc\uacc4_\uc804\uae30"
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
-  - speaker: 
-    character: 
-    portrait: {fileID: 0}
-    text: "(\ub2e8\uc11c\ub97c \ud68d\ub4dd\ud588\ub2e4.)"
   - speaker: "\uc774\uc628"
     character: "\uc774\uc628"
     portrait: {fileID: 21300000, guid: 72ddca63e84cf6246b2e78f87fdd239f, type: 3}
