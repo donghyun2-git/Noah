@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Clue_9
   m_EditorClassIdentifier: Assembly-CSharp::ClueData
   id: 9
-  clueName: Clue_9
+  clueName: "\uB2E8\uC11C9"
   description: 
   icon: {fileID: -6995038486503431059, guid: bb5755858a2096247b2dd38e77fbec43, type: 3}
   corruptedDescription: "\uAE30\uB85D\uC774 \uC9C0\uC6CC\uC838 \uC788\uB2E4."
+  acquireDialogue: {fileID: 0}
